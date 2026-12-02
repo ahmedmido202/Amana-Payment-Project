@@ -1,0 +1,18 @@
+[
+  {
+    "status_id": 1,
+    "status_name": "SUCCESS"
+  },
+  {
+    "status_id": 2,
+    "status_name": "FAILED"
+  },
+  {
+    "status_id": 3,
+    "status_name": "PENDING"
+  },
+  {
+    "status_id": 4,
+    "status_name": "CANCELLED"
+  }
+]

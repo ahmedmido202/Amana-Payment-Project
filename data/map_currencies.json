@@ -1,0 +1,17 @@
+[
+  {
+    "currency_id": 1,
+    "currency_code": "EGP",
+    "currency_name": "Egyptian Pound"
+  },
+  {
+    "currency_id": 2,
+    "currency_code": "USD",
+    "currency_name": "US Dollar"
+  },
+  {
+    "currency_id": 3,
+    "currency_code": "EUR",
+    "currency_name": "Euro"
+  }
+]

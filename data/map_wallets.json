@@ -1,0 +1,22 @@
+[
+  {
+    "wallet_id": 1,
+    "wallet_name": "Vodafone Cash",
+    "provider": "Vodafone"
+  },
+  {
+    "wallet_id": 2,
+    "wallet_name": "Orange Cash",
+    "provider": "Orange"
+  },
+  {
+    "wallet_id": 3,
+    "wallet_name": "e& Cash",
+    "provider": "e&"
+  },
+  {
+    "wallet_id": 4,
+    "wallet_name": "Bank Wallet",
+    "provider": "Bank"
+  }
+]

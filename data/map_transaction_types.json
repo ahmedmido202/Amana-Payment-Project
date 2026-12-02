@@ -1,0 +1,18 @@
+[
+  {
+    "type_id": 1,
+    "type_name": "BANK_TO_BANK"
+  },
+  {
+    "type_id": 2,
+    "type_name": "WALLET_TO_WALLET"
+  },
+  {
+    "type_id": 3,
+    "type_name": "BANK_TO_WALLET"
+  },
+  {
+    "type_id": 4,
+    "type_name": "WALLET_TO_BANK"
+  }
+]

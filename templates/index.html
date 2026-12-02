@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أمانة | تحويلاتك بكل سهولة</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="brand"><div class="mark" aria-hidden="true">أ</div><div><strong>أمانة</strong><small>AMANA</small></div></div><span class="tag">محاكاة تعليمية</span></header>
+<main>
+<section class="hero"><img class="hero-image" src="/static/amana-hero.jpg" alt="شخص مبتسم يستخدم هاتفه لتحويل الأموال عبر أمانة"><div class="hero-copy"><span class="hero-eyebrow">أمانة · AMANA</span><h1>تحويلاتك<br>بكل سهولة.</h1><p>منك للي يهمّك.<br>ابدأ معاملتك بخطوات بسيطة.</p><a class="hero-action" href="#transfer-card">ابدأ التحويل ←</a></div></section>
+<div class="layout">
+<section class="card" id="transfer-card"><h2>تحويل جديد</h2><p class="sub">كل التفاصيل اللي تحتاجها لإرسال معاملتك.</p>
+<form id="transfer">
+<div class="fields">
+<label>اسم المرسل<input name="sender_name" required minlength="2" maxlength="100" placeholder="الاسم بالكامل" autocomplete="off"></label>
+<label>رقم المرسل التجريبي<input name="sender_phone" type="tel" required pattern="000[0-9]{8}" maxlength="11" placeholder="رقم تجريبي فقط" title="استخدم رقمًا تجريبيًا من زر تعبئة نموذج تجريبي"></label>
+<label>اسم المستلم<input name="receiver_name" required minlength="2" maxlength="100" placeholder="اسم المستلم" autocomplete="off"></label>
+<label>رقم المستلم التجريبي<input name="receiver_phone" type="tel" required pattern="000[0-9]{8}" maxlength="11" placeholder="رقم تجريبي فقط" title="استخدم رقمًا تجريبيًا من زر تعبئة نموذج تجريبي"></label>
+<div class="divider">تفاصيل التحويل</div>
+<label>المبلغ<input name="amount" type="text" inputmode="decimal" required pattern="[0-9]{1,16}(\.[0-9]{1,2})?" placeholder="0.00" title="مبلغ موجب بحد أقصى 16 رقمًا ومنزلتين عشريتين"></label>
+<label>العملة<select name="currency_id"><option value="1">جنيه مصري · EGP</option><option value="2">دولار أمريكي · USD</option><option value="3">يورو · EUR</option></select></label>
+<label class="full">نوع التحويل<select name="type_id" id="type"><option value="1">من بنك إلى بنك</option><option value="2">من محفظة إلى محفظة</option><option value="3">من بنك إلى محفظة</option><option value="4">من محفظة إلى بنك</option></select></label>
+<label id="bank-field">البنك<select name="bank_id"><option value="1">CIB</option><option value="2">بنك مصر</option><option value="3">البنك الأهلي المصري</option><option value="4">QNB الأهلي</option></select></label>
+<label id="wallet-field">المحفظة<select name="wallet_id"><option value="1">فودافون كاش</option><option value="2">أورنج كاش</option><option value="3">e&amp; كاش</option><option value="4">محفظة بنكية</option></select></label>
+<label class="full">حالة المعاملة التجريبية<select name="status_id"><option value="1">ناجحة</option><option value="2">فاشلة</option><option value="3">قيد الانتظار</option><option value="4">ملغاة</option></select></label>
+</div>
+<button class="submit" type="submit">إرسال معاملة تجريبية ←</button>
+<p class="hint">للحصول على أرقام تجريبية، اضغط «تعبئة نموذج تجريبي» ثم عدّل البيانات. توليد رقم المعاملة والمرجع والتوقيت تلقائيًا.</p>
+<div id="error" class="error" role="alert" hidden></div>
+</form>
+</section>
+<aside>
+<section class="card receipt" aria-live="polite"><div class="receipt-title"><h2>إيصال تجريبي</h2><span class="badge" id="receipt-state">في انتظار الإرسال</span></div><div id="receipt"><div class="empty">إيصالك هيظهر هنا<br>بعد إرسال المعاملة.</div></div></section>
+<section class="card tools"><h2>تجربة سريعة</h2><p class="sub">جرّب التحويل ببيانات وهمية جاهزة.</p><button id="fill" type="button">تعبئة نموذج تجريبي</button><button id="one" type="button">توليد معاملة عشوائية</button><button id="ten" type="button">توليد ١٠ معاملات</button><p class="hint" id="batch-result" aria-live="polite"></p></section>
+</aside>
+</div>
+<footer class="education-notice"><strong>تنبيه — مشروع تعليمي تجريبي</strong><p>«أمانة» مشروع لمحاكاة معاملات الدفع لأغراض التعلّم والعرض فقط. لا يقدّم خدمات مالية فعلية، ولا يحوّل أو يستقبل أموالًا حقيقية. جميع المبالغ وحالات المعاملات والإيصالات المعروضة تجريبية ولا تثبت حدوث دفع أو تحويل مالي.</p><p>استخدم بيانات وهمية فقط. لا تُدخل أرقام هواتف حقيقية أو بيانات شخصية أو بنكية أو بيانات بطاقات.</p></footer>
+</main>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
