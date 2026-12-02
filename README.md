@@ -4,7 +4,7 @@
 
 # أمانة | AMANA
 
-### FinTech Payment Simulation & Azure Data Engineering
+### FinTech Payment Solution & Azure Data Engineering
 
 ### STREAMING & BIG DATA PROJECT 
 
