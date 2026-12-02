@@ -1,232 +1,111 @@
-# أمانة — Amana
+# أمانة | Amana
+### Payment Simulation & Azure Data Engineering Project
 
-تطبيق تعليمي لمحاكاة معاملات الدفع، مع واجهة عربية وFastAPI ومولّد بيانات، وتجهيز الإرسال إلى Azure Event Hubs.
+Amana is an educational payment simulator built with Python and FastAPI.
+It generates synthetic payment transactions and publishes them to Azure Event Hubs.
 
-**ابدأ من هذا الملف بعد فك الضغط وفتح الفولدر في VS Code.**
+The project is being developed to combine historical data ingestion with
+real-time event processing.
 
-## تشغيل أول مرة على الماك
+> Educational simulation only. No real money is transferred.
+> Use fictional names and synthetic phone numbers only.
 
-تحتاج Python 3.10 أو أحدث، وإنترنت لتنزيل المكتبات في الإعداد الأول.
-افتح فولدر **Amana-Payment-Project** نفسه في VS Code، ثم Terminal → New Terminal.
+## Features
 
-نفّذ مرة واحدة، وانتظر اكتمال التثبيت بنجاح.
+- Arabic right-to-left web interface.
+- Manual payment transaction submission.
+- Random transaction generation.
+- Generation of 10 transactions from the web interface.
+- Azure Event Hubs integration.
+- Historical payment dataset and reference mapping files.
+- Synthetic phone numbers beginning with `000`.
 
-~~~bash
-bash setup_mac.command
-~~~
+## Technology Stack
 
-ثم شغّل الموقع.
+- Python
+- FastAPI and Uvicorn
+- Pydantic
+- HTML, CSS and JavaScript
+- Azure Event Hubs
 
-~~~bash
-bash run_mac.command
-~~~
+## Data Engineering Roadmap
 
-عندما تظهر Application startup complete افتح الرابط.
+The following components are planned or under development:
 
-[افتح أمانة على جهازك](http://127.0.0.1:8000)
+- Azure Data Factory: copy historical and reference files to Azure storage.
+- Azure Data Lake Storage Gen2: store project datasets.
+- Azure Databricks and PySpark: process historical and streaming data.
+- Bronze, Silver and Gold layers: organize data processing stages.
 
-اترك نافذة التشغيل مفتوحة أثناء الاستخدام. افتح /docs لتجربة الـAPI.
+## Data Sources
 
-## كل مرة تفتح فيها المشروع
-
-افتح Terminal في جذر الفولدر وشغّل.
-
-~~~bash
-bash run_mac.command
-~~~
-
-التثبيت في الخطوة السابقة مطلوب مرة واحدة فقط لكل نسخة من فولدر المشروع.
-لو نقلت المشروع، أو فشل تثبيت المكتبات، أعد تشغيل bash setup_mac.command.
-
-## مشاركة الموقع مع الأصدقاء
-
-اترك الـAPI يعمل في الـTerminal الأول. افتح Terminal ثانيًا وشغّل.
-
-~~~bash
-bash share_mac.command
-~~~
-
-السكربت يستخدم cloudflared المثبّت عندك، أو الملف الموجود في Downloads.
-شارك رابط https://....trycloudflare.com الذي يظهر تحت Your quick Tunnel has been created.
-
-الرابط مؤقت وقد يتغير عند إعادة تشغيل الـTunnel. اترك الماك متصلًا بالإنترنت وصاحيًا، واترك نافذتَي التشغيل مفتوحتين.
-استخدم وضع المحاكاة الافتراضي أثناء عرض الموقع للأصدقاء.
-
-[تنزيل Cloudflare الرسمي](https://developers.cloudflare.com/tunnel/downloads/)
-
-## تجربة أول معاملة
-
-1. اضغط «تعبئة نموذج تجريبي».
-2. عدّل الأسماء والمبلغ، أو نوع التحويل والبنك والمحفظة.
-3. اضغط «إرسال معاملة تجريبية».
-4. يظهر الإيصال التجريبي وحالة المعاملة.
-5. جرّب أزرار توليد معاملة عشوائية أو ١٠ معاملات.
-
-الأرقام أرقام تجريبية من ١١ خانة تبدأ بـ000. حقلَا الرقم محفوظان كنصوص للحفاظ على الأصفار.
-الـAPI يرفض أرقام الموبايل المصرية التي تبدأ بـ010 أو 011 أو 012 أو 015.
-اسما الحقلين في JSON ما زالا sender_phone وreceiver_phone للحفاظ على توافق مخطط البيانات.
-
-استخدم أسماء وهمية فقط. لا تدخل بيانات شخصية أو حسابات أو بطاقات حقيقية.
-أسماء البنوك والمحافظ تستخدم كقيم مرجعية تعليمية، ولا تمثل شراكة أو اتصالًا بها.
-
-## الملفات
-
-| المسار | دوره |
+| Source | Purpose |
 |---|---|
-| api.py | إنشاء FastAPI والعناوين الخاصة بالصفحة والمعاملات |
-| models.py | قواعد قبول المعاملة والتحقق من الأرقام التجريبية |
-| data.py | توليد المعاملات الجديدة والتاريخية |
-| connection.py | وضع المحاكاة أو إرسال الأحداث إلى Event Hubs |
-| templates/index.html | هيكل صفحة أمانة |
-| static/style.css | ألوان وتنسيق الصفحة واستجابتها لحجم الشاشة |
-| static/app.js | إرسال النموذج وعرض الإيصال وأزرار التجربة |
-| static/amana-hero.jpg | صورة الموقع |
-| scripts/__init__.py | تعريف حزمة أدوات الأوامر |
-| data/payments_bulk.json | ١٠٠٠ معاملة تاريخية جاهزة |
-| data/map_*.json | البنوك والمحافظ والعملات والحالات وأنواع التحويل |
-| scripts/generate_bulk.py | توليد نسخة جديدة من البيانات التاريخية |
-| tests/ | اختبارات الـAPI والمولّد وقواعد البيانات والإرسال |
-| .env.example | نموذج الإعدادات بلا أسرار |
-| requirements.txt | مكتبات التشغيل والاختبار |
-| docs/DATA_CONTRACT.md | شرح الأعمدة والعلاقات والقرارات |
-| docs/PROJECT_STATUS.md | ما تم تنفيذه وما سننفذه في Azure وDatabricks |
+| Web application | Generate new payment events |
+| `data/payments_bulk.json` | Historical payment dataset |
+| Mapping files in `data/` | Bank, wallet, currency, status and transfer type definitions |
 
-## البيانات التاريخية
+## Project Files
 
-الملف المرفق يحتوي على نفس الـ١٠٠٠ معاملة في ملفك القديم، مع استبدال أرقام المرسل والمستلم فقط بأرقام تجريبية تبدأ بـ000.
-المبالغ والتواريخ والمعرّفات والعملات والحالات وباقي حقول الملف محفوظة.
-كل رقم قديم له مقابل تجريبي ثابت داخل الملف، ولا تحتوي الحزمة على جدول استرجاع للأرقام القديمة.
+| File or folder | Purpose |
+|---|---|
+| `api.py` | FastAPI application and endpoints |
+| `connection.py` | Publish payment events to Azure Event Hubs |
+| `data.py` | Generate synthetic transactions |
+| `models.py` | Define and validate transaction data |
+| `templates/` | Website HTML |
+| `static/` | Styles, JavaScript and images |
+| `data/` | Historical and reference datasets |
+| `scripts/` | Supporting scripts |
+| `tests/` | Project tests |
+| `.env.example` | Configuration template without credentials |
 
-الملف JSON array. عند قراءته لاحقًا في Spark، استخدم multiLine=true.
-الأموال متسلسلة في JSON كنصوص عشرية لتجنّب فقد الدقة.
-في Silver حوّل amount إلى DECIMAL(18,2)، والتوقيت إلى TIMESTAMP.
-احفظ حقول الأرقام كنصوص، واجمع المبالغ لكل عملة على حدة.
+## Run Locally on macOS
 
-## إعادة توليد بيانات جديدة
+From the project directory:
 
-**الملف الحالي جاهز بالفعل.** الخطوة التالية اختيارية عند الحاجة لنسخة أخرى.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-~~~bash
-.venv/bin/python -m scripts.generate_bulk --count 1000 --output data/payments_bulk_new.json
-~~~
+If `.env` does not already exist, copy `.env.example` to `.env`.
 
-أو ١٠٠ معاملة.
+Configure the following values locally:
 
-~~~bash
-.venv/bin/python -m scripts.generate_bulk --count 100 --output data/payments_bulk_small.json
-~~~
+```env
+CONNECTION_STRING=YOUR_EVENT_HUB_SEND_CONNECTION_STRING
+EVENT_HUBNAME=amana-payments
+```
 
-للاستبدال المقصود للملف الافتراضي، بعد الاحتفاظ بأي نسخة تعتمد عليها.
+Use the full connection string from a policy with Send permission,
+rather than the standalone primary key.
 
-~~~bash
-.venv/bin/python -m scripts.generate_bulk --count 1000 --overwrite
-~~~
+Start the application:
 
-التوليد بنفس العدد وseed يعطي نفس النتيجة من المولّد الجديد.
-إعادة التوليد تنتج نسخة بيانات جديدة، وقد تختلف قيمها عن البيانات الأصلية المرفقة.
-لا تعِد تحميل نفس أرقام المعاملات إلى مسار تاريخي قائم دون سياسة منع التكرار.
+```bash
+python -m uvicorn api:app --reload
+```
 
-## تفعيل Event Hubs عندما نصل لخطوة Azure
+Open:
 
-الإعداد الافتراضي SEND_TO_EVENT_HUB=false.
-في وضع المحاكاة، يرجع التطبيق النتيجة للمتصفح فقط. المعاملات الناتجة لا تُحفظ تلقائيًا في ملف أو قاعدة بيانات.
+- Website: http://127.0.0.1:8000
+- API documentation: http://127.0.0.1:8000/docs
 
-سكربت الإعداد ينسخ .env.example إلى .env إذا لم يوجد الملف.
-بعد إنشاء Azure Event Hub فعليًا، أضف القيم الصحيحة إلى .env محليًا.
+Restart the application after changing `.env`.
 
-~~~dotenv
-SEND_TO_EVENT_HUB=true
-CONNECTION_STRING=<your-connection-string>
-EVENT_HUBNAME=<your-event-hub-name>
-~~~
+## Configuration and Privacy
 
-EVENT_HUBNAME هو اسم الـEvent Hub داخل الـnamespace.
-أعد تشغيل الـAPI بعد تعديل .env باستخدام Ctrl+C في نافذة الـAPI ثم bash run_mac.command.
+- Keep Azure credentials in the local `.env` file.
+- Never commit connection strings or access keys.
+- Keep `.env.example` free of real credentials.
+- Use synthetic data throughout demonstrations.
+- Receipts and transaction statuses are simulated and do not prove payment.
 
-هذه الحزمة لا تحتوي على أي مفاتيح أو اشتراكات Azure.
-لا ترفع .env إلى GitHub. ملف .gitignore يتجاهله.
-يُرسل كل حدث بنفس الـ١٣ حقلًا، وتكون الأرقام التجريبية نصوصًا.
-إرسال ١٠ معاملات يستخدم دفعة Event Hubs واحدة.
-فشل تأكيد الشبكة قد يترك نتيجة الإرسال غير مؤكدة، لذلك يلزم منع التكرار في خط المعالجة باستخدام transaction_id.
+## Learning Goals
 
-[توثيق إرسال أحداث Python](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-python-get-started-send)
-
-## الاختبارات
-
-من جذر المشروع بعد الإعداد.
-
-~~~bash
-.venv/bin/python -m unittest discover -s tests -v
-~~~
-
-الاختبارات تعمل في وضع المحاكاة، وتستخدم عميلًا وهميًا لاختبار شكل الإرسال إلى Azure.
-لا تحتاج Azure أو أداة pytest.
-
-## المشاكل الشائعة
-
-### Address already in use
-
-هناك برنامج يستخدم البورت 8000، وغالبًا نسخة API قديمة.
-لو النسخة القديمة من المشروع ما زالت تعمل، افتح الـTerminal الخاص بها وأوقفها بـCtrl+C ثم شغّل النسخة الجديدة.
-للتعرّف على البرنامج الذي يستمع على البورت.
-
-~~~bash
-lsof -nP -iTCP:8000 -sTCP:LISTEN
-~~~
-
-راجع العملية قبل إيقافها. لا تحتاج تشغيل أكثر من نسخة API واحدة على نفس البورت.
-
-### Internal Server Error
-
-راجع آخر خطأ في Terminal الـAPI.
-تأكد أن ملف الصفحة اسمه index.html داخل templates، وأن فولدر static موجود بكل محتوياته.
-
-### attempted relative import with no known parent package
-
-استخدم bash run_mac.command من جذر المشروع.
-يستدعي ذلك uvicorn api:app بالشكل الصحيح.
-
-### No module named uvicorn أو fastapi
-
-أعد تشغيل الإعداد.
-
-~~~bash
-bash setup_mac.command
-~~~
-
-### الرابط العام لا يعمل
-
-افتح أولًا http://127.0.0.1:8000/health.
-المفترض أن ترى {"status":"healthy"}.
-بعد نجاح ذلك، راجع Terminal الـTunnel وخذ الرابط الذي خرج من آخر تشغيل.
-
-### الملف HTML يعرض شكلًا ناقصًا
-
-افتح الموقع عبر السيرفر على البورت 8000.
-يحمّل السيرفر ملفات CSS وJavaScript والصورة من static.
-
-## حدود هذه النسخة
-
-كل المعاملات محاكاة تعليمية، بما فيها المعاملات التي تصل أحداثها إلى Azure.
-اختيار SUCCESS في النموذج هو حالة بيانات تجريبية، ولا يثبت حدوث دفع.
-مصدر الأرقام هو المولّد التجريبي فقط، والأسماء أسماء أمثلة.
-الـAPI يتحقق من الأرقام، لكن اختيار اسم حقيقي يدويًا ممكن، لذلك يجب الالتزام بالتنبيه.
-الإيصال المعروض يخص آخر طلب فقط، ولا يوجد سجل معاملات دائم داخل هذا التطبيق.
-تكامل ADF وADLS وDatabricks وBronze/Silver/Gold وPower BI هو المرحلة التالية من مشروع هندسة البيانات، ومفصل في docs/PROJECT_STATUS.md.
-
-
-## تجربة ملف connection.py لوحده
-
-بنفس أسلوب نهاية ملف المدرّب، يولّد هذا الأمر معاملة دفع ويطبعها ثم يستدعي دالة الإرسال.
-
-~~~bash
-.venv/bin/python connection.py
-~~~
-
-عندما يكون SEND_TO_EVENT_HUB=false تكون النتيجة simulation.
-عند تفعيله وإضافة CONNECTION_STRING وEVENT_HUBNAME تكون النتيجة sent عند نجاح الإرسال.
-False تعني حدوث خطأ قبل تأكيد الإرسال، ويحوّلها الـAPI إلى استجابة خطأ.
-الأرقام التجريبية ونفس حقول الـBulk محفوظة.
-
-اسم دالة الاتصال هو send_to_event_hub، واسم مولّد المعاملات هو generate_payment_transaction.
-راجع docs/CONNECTION_WALKTHROUGH.md لشرح الخطوات.
+- Understand event producers and consumers.
+- Apply separate Send and Listen permissions.
+- Combine historical data with new events.
+- Build and explain an Azure data processing pipeline.
