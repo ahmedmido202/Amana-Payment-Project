@@ -6,7 +6,7 @@
 
 ### FinTech Payment Simulation & Azure Data Engineering
 
-### BIG DATA PROJECT 
+### SRTREMING & BIG DATA PROJECT 
 
 **Synthetic payments · Historical ingestion · Event streaming · Lakehouse analytics**
 
